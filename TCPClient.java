@@ -15,9 +15,6 @@ import java.nio.charset.StandardCharsets;
  * Connects to the TCP server, then in a loop: reads a line typed by the user,
  * sends it to the server, reads the server's echo and prints it.
  *
- * Step 5: errors are reported with a clear message instead of a stack trace
- * (server not started, or server closing the connection while we run).
- *
  * Run:
  *   java TCPClient localhost 8081
  */
