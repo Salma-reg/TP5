@@ -1,7 +1,5 @@
 # TP5 — Multithreaded TCP Server
 
-Java for Networks — 3RTS (2026-27) · Instructor: Linda Senigagliesi
-
 Turning the single-threaded `TCPServer` of TP3 into a server that handles
 several clients at the same time: one thread per client, then the study of a
 race condition on shared counters, and finally a more scalable architecture
