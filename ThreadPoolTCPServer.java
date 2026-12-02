@@ -11,8 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /*
  * TP5 - Part 5 : server based on a thread pool
  *
- * Instead of creating one new thread per client (which uses ~1 MB of stack each
- * and is limited by the OS), a FIXED number of threads take the connections one
+ * Instead of creating one new thread per client, a FIXED number of threads take the connections one
  * after another. Each new connection is wrapped in a ClientHandler (Runnable)
  * and submitted to the ExecutorService; a free pool thread runs it.
  *
