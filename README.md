@@ -38,14 +38,3 @@ java ThreadPoolTCPServer 8081 3
 java MultithreadedTCPServer 8081   &&  java LoadTestClient localhost 8081 200 200
 java ThreadPoolTCPServer 8081 10   &&  java LoadTestClient localhost 8081 200 200
 ```
-
-## Notes
-- The shared counters use `AtomicInteger`: `totalMessages++` on a plain `int` is
-  not atomic, so concurrent threads lose increments (race condition).
-- `cleanup()` runs in a `finally` block, so each client's socket is always
-  closed, even on an error or an abrupt disconnect.
-- Thread per client: one thread per client (simple, but threads and memory grow
-  with the number of clients). Thread pool: a fixed number of threads take the
-  connections from a queue (scales to many clients).
-- The `ServerSocket` backlog is raised to 300 so a burst of 200 connections is
-  not refused.
