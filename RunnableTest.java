@@ -8,12 +8,6 @@
  * extends something else (for example a class from a GUI or a framework), I
  * cannot also extend Thread. Implementing Runnable leaves the single
  * inheritance slot free, so this approach is more flexible.
- *
- * Note: here run() is not a method of Thread, so to get the thread name I use
- * Thread.currentThread().getName() instead of getName().
- *
- * Run:
- *   java RunnableTest
  */
 public class RunnableTest implements Runnable {
 
