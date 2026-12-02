@@ -32,21 +32,19 @@ public class ThreadTest extends Thread {
 
     public static void main(String[] args) throws InterruptedException {
 
-        // ----- Question c : states of a single thread -----
         System.out.println("=== Question c: thread states ===");
         ThreadTest t = new ThreadTest();
         t.setName("StateDemo");
 
-        System.out.println("State before start() : " + t.getState());   // NEW
+        System.out.println("State before start() : " + t.getState());   
         t.start();
-        System.out.println("State just after start() : " + t.getState()); // RUNNABLE
+        System.out.println("State just after start() : " + t.getState()); 
 
-        Thread.sleep(300);   // let it print a few lines
-        t.interrupt();       // ask it to stop
+        Thread.sleep(300);   
+        t.interrupt();       
         t.join();            // wait until it has really finished
         System.out.println("State after interrupt() + join() : " + t.getState()); // TERMINATED
 
-        // ----- Question a : order of several threads -----
         System.out.println();
         System.out.println("=== Question a: three threads running together ===");
         ThreadTest[] threads = new ThreadTest[3];
