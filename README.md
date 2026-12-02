@@ -27,12 +27,7 @@ java MultithreadedTCPServer 8081
 java TCPClient localhost 8081
 
 # Load test (N clients, M messages each)
-java LoadTestClient localhost 8081 50 1000      # race condition on int counters
-                                                # (fixed with AtomicInteger)
-
-# Thread pool server (pool of 3) + graceful shutdown
-java ThreadPoolTCPServer 8081 3
-# type 'stop' in the server console to shut it down cleanly
+java LoadTestClient localhost 8081 50 1000          
 
 # Compare the two architectures with 200 clients
 java MultithreadedTCPServer 8081   &&  java LoadTestClient localhost 8081 200 200
